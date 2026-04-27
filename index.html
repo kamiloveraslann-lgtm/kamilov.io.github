@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Чистота в доме — мама и сёстры</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f5ef 0%, #f0ebe3 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1rem;
+            color: #2c2418;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3e6b3e, #8b5a2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 i {
+            background: none;
+            color: #8b5a2b;
+            font-size: 2rem;
+        }
+
+        .user-selector {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .user-label {
+            font-weight: 600;
+            color: #5a3e2b;
+        }
+
+        select {
+            font-family: 'Inter', sans-serif;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid #e2d4c8;
+            background: #fffcf8;
+            font-weight: 500;
+            color: #2c2418;
+            cursor: pointer;
+        }
+
+        .task-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-manage {
+            background: #e2cfb7;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            color: #4a3220;
+        }
+
+        .btn-manage:hover {
+            background: #d4bea2;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e5d9cf;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: none;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #7c6854;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: #fff2e6;
+            color: #9b6a3c;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 32px;
+            padding: 1.4rem 1.2rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+            transition: 0.2s;
+            border: 1px solid #fff5ed;
+            position: relative;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .task-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .task-title i {
+            font-size: 1.6rem;
+            color: #b88b4b;
+        }
+
+        .task-zone {
+            font-size: 0.75rem;
+            background: #ede4db;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #5a3e2b;
+            margin-bottom: 1rem;
+        }
+
+        .last-done {
+            font-size: 0.8rem;
+            color: #7f6a55;
+            margin-bottom: 1rem;
+            background: #fef7f0;
+            padding: 6px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .done-btn {
+            background: #eecfaa;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 60px;
+            margin-top: 12px;
+            color: #4a3220;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .done-btn:hover {
+            background: #dfbc8c;
+            transform: scale(0.98);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            max-width: 500px;
+            width: 90%;
+            padding: 1.5rem;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .modal-buttons button {
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            background: #8b5a2b;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e0d6cc;
+        }
+
+        .delete-task-btn {
+            background: #c77a5a;
+            color: white;
+            margin-right: auto;
+        }
+
+        .history-list {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 32px;
+            padding: 1rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #efdfd1;
+            padding: 12px 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 2rem;
+            color: #bbaa97;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #bbaa97;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-broom"></i> Чистота в доме</h1>
+            <div class="user-selector">
+                <span class="user-label"><i class="fas fa-user-friends"></i> Кто убрал?</span>
+                <select id="userSelect">
+                    <option value="Мама">👩 Мама</option>
+                    <option value="Согдиана">⭐ Согдиана (старшая)</option>
+                    <option value="Раяна">🌸 Раяна (младшая)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="task-controls">
+            <button class="btn-manage" id="manageTasksBtn"><i class="fas fa-pen"></i> Управление задачами</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tasksTabBtn"><i class="fas fa-list-check"></i> Задачи</button>
+            <button class="tab-btn" id="historyTabBtn"><i class="fas fa-clock-rotate-left"></i> История</button>
+        </div>
+
+        <div id="tasksPanel">
+            <div class="tasks-grid" id="tasksContainer"></div>
+        </div>
+
+        <div id="historyPanel" style="display: none;">
+            <div class="history-list" id="historyContainer"></div>
+        </div>
+
+        <footer><i class="fas fa-check-circle"></i> Отмечай, что сделала — порядок и никаких ссор!</footer>
+    </div>
+
+    <!-- Модальное окно для управления задачами -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Добавить задачу</h3>
+            <input type="text" id="taskText" placeholder="Название (например, Пропылесосить)">
+            <input type="text" id="taskZone" placeholder="Зона (например, Гостиная)">
+            <select id="taskIcon">
+                <option value="fa-trash-alt">🗑️ Вынос мусора</option>
+                <option value="fa-vacuum">🧹 Пылесос</option>
+                <option value="fa-soap">🧼 Мытьё посуды</option>
+                <option value="fa-feather">🪶 Протереть пыль</option>
+                <option value="fa-seedling">🌱 Полить цветы</option>
+                <option value="fa-shirt">👕 Стирка</option>
+                <option value="fa-hand-sparkles">✨ Сантехника</option>
+                <option value="fa-water-ladder">💧 Мытьё полов</option>
+                <option value="fa-dishwasher">🍽️ Посудомойка</option>
+                <option value="fa-shoe-prints">👟 Прихожая</option>
+                <option value="fa-broom">🧹 Уборка</option>
+            </select>
+            <input type="hidden" id="editId" value="">
+            <div class="modal-buttons">
+                <button id="deleteTaskBtn" class="delete-task-btn" style="display: none;">🗑️ Удалить</button>
+                <button id="cancelModalBtn" class="cancel-btn">Отмена</button>
+                <button id="saveTaskBtn" class="save-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // -------- Управление задачами в localStorage --------
+        const TASKS_STORAGE = "custom_tasks";
+        const HISTORY_STORAGE = "cleanup_history";
+        const USER_STORAGE = "current_user";
+
+        // Задачи по умолчанию (если нет сохранённых)
+        const DEFAULT_TASKS = [
+            { id: 1, text: "Вынести мусор", zone: "Кухня / Коридор", icon: "fa-trash-alt" },
+            { id: 2, text: "Пропылесосить квартиру", zone: "Все комнаты", icon: "fa-vacuum" },
+            { id: 3, text: "Помыть посуду", zone: "Кухня", icon: "fa-soap" },
+            { id: 4, text: "Протереть пыль", zone: "Гостиная", icon: "fa-feather" },
+            { id: 5, text: "Полить цветы", zone: "Комнаты", icon: "fa-seedling" },
+            { id: 6, text: "Разобрать стирку", zone: "Ванная", icon: "fa-shirt" },
+        ];
+
+        let tasks = [];
+        let history = [];
+        let currentUser = "";
+        let activePanel = "tasks";
+
+        // Загрузка/сохранение задач
+        function loadTasks() {
+            const stored = localStorage.getItem(TASKS_STORAGE);
+            if (stored) {
+                tasks = JSON.parse(stored);
+            } else {
+                tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+                saveTasks();
+            }
+        }
+
+        function saveTasks() {
+            localStorage.setItem(TASKS_STORAGE, JSON.stringify(tasks));
+        }
+
+        function loadHistory() {
+            const stored = localStorage.getItem(HISTORY_STORAGE);
+            if (stored) {
+                history = JSON.parse(stored);
+            } else {
+                history = [];
+            }
+        }
+
+        function saveHistory() {
+            localStorage.setItem(HISTORY_STORAGE, JSON.stringify(history));
+        }
+
+        // Добавить выполнение
+        function addCompletion(taskId, taskText) {
+            if (!currentUser) {
+                alert("Выбери, кто убрал!");
+                return false;
+            }
+            history.push({
+                taskId: taskId,
+                userName: currentUser,
+                timestamp: Date.now(),
+                taskText: taskText
+            });
+            saveHistory();
+            renderCurrentPanel();
+            return true;
+        }
+
+        function getLastDoneForTask(taskId) {
+            const filtered = history.filter(e => e.taskId === taskId);
+            if (!filtered.length) return null;
+            return filtered.sort((a, b) => b.timestamp - a.timestamp)[0];
+        }
+
+        function formatDate(ts) {
+            return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Рендер задач
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            tasks.forEach(task => {
+                const last = getLastDoneForTask(task.id);
+                const lastText = last ? `${last.userName} • ${formatDate(last.timestamp)}` : "Ещё никто не делала";
+                const card = document.createElement('div');
+                card.className = 'task-card';
+                card.innerHTML = `
+                <div class="task-title">
+                    <span>${escapeHtml(task.text)}</span>
+                    <i class="fas ${task.icon}"></i>
+                </div>
+                <div class="task-zone"><i class="fas fa-location-dot"></i> ${escapeHtml(task.zone)}</div>
+                <div class="last-done"><i class="fas fa-history"></i> Последний раз: ${lastText}</div>
+                <button class="done-btn" data-id="${task.id}" data-text="${escapeHtml(task.text)}">
+                    <i class="fas fa-check-circle"></i> Сделано!
+                </button>
+            `;
+                container.appendChild(card);
+            });
+            document.querySelectorAll('.done-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(btn.dataset.id);
+                    const text = btn.dataset.text;
+                    addCompletion(id, text);
+                });
+            });
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyContainer');
+            if (!container) return;
+            if (!history.length) {
+                container.innerHTML = '<div class="empty-history">Пока ничего не отмечено. Начинайте уборку!</div>';
+                return;
+            }
+            const sorted = [...history].sort((a, b) => b.timestamp - a.timestamp);
+            container.innerHTML = '';
+            sorted.forEach(rec => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerHTML = `
+                <div><i class="fas fa-broom"></i> ${escapeHtml(rec.taskText)}</div>
+                <div><span class="history-user">${escapeHtml(rec.userName)}</span> <span class="history-date">${formatDate(rec.timestamp)}</span></div>
+            `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderCurrentPanel() {
+            if (activePanel === 'tasks') {
+                document.getElementById('tasksPanel').style.display = 'block';
+                document.getElementById('historyPanel').style.display = 'none';
+                renderTasks();
+            } else {
+                document.getElementById('tasksPanel').style.display = 'none';
+                document.getElementById('historyPanel').style.display = 'block';
+                renderHistory();
+            }
+        }
+
+        // ---------- Управление задачами (CRUD) ----------
+        let modal = document.getElementById('taskModal');
+        let editId = null;
+
+        function openModal(mode, task = null) {
+            document.getElementById('taskText').value = '';
+            document.getElementById('taskZone').value = '';
+            document.getElementById('editId').value = '';
+            document.getElementById('deleteTaskBtn').style.display = 'none';
+            if (mode === 'add') {
+                document.getElementById('modalTitle').innerText = '➕ Новая задача';
+                editId = null;
+            } else if (mode === 'edit' && task) {
+                document.getElementById('modalTitle').innerText = '✏️ Редактировать';
+                document.getElementById('taskText').value = task.text;
+                document.getElementById('taskZone').value = task.zone;
+                document.getElementById('taskIcon').value = task.icon;
+                document.getElementById('editId').value = task.id;
+                document.getElementById('deleteTaskBtn').style.display = 'block';
+                editId = task.id;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            editId = null;
+        }
+
+        function saveTaskFromModal() {
+            const text = document.getElementById('taskText').value.trim();
+            const zone = document.getElementById('taskZone').value.trim();
+            const icon = document.getElementById('taskIcon').value;
+            if (!text || !zone) {
+                alert("Заполни название и зону!");
+                return;
+            }
+            const editIdVal = document.getElementById('editId').value;
+            if (editIdVal) {
+                // редактирование
+                const id = parseInt(editIdVal);
+                const index = tasks.findIndex(t => t.id === id);
+                if (index !== -1) {
+                    tasks[index].text = text;
+                    tasks[index].zone = zone;
+                    tasks[index].icon = icon;
+                    saveTasks();
+                }
+            } else {
+                // добавление
+                const newId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 7;
+                tasks.push({ id: newId, text, zone, icon });
+                saveTasks();
+            }
+            closeModal();
+            renderCurrentPanel();
+        }
+
+        function deleteCurrentTask() {
+            const id = parseInt(document.getElementById('editId').value);
+            if (confirm('Удалить задачу навсегда?')) {
+                tasks = tasks.filter(t => t.id !== id);
+                // также удаляем историю по этой задаче (опционально)
+                history = history.filter(h => h.taskId !== id);
+                saveTasks();
+                saveHistory();
+                closeModal();
+                renderCurrentPanel();
+            }
+        }
+
+        // Инициализация пользователя
+        function initUser() {
+            const saved = localStorage.getItem(USER_STORAGE);
+            const select = document.getElementById('userSelect');
+            if (saved && [...select.options].some(opt => opt.value === saved)) {
+                currentUser = saved;
+                select.value = saved;
+            } else {
+                currentUser = select.value;
+            }
+            select.addEventListener('change', () => {
+                currentUser = select.value;
+                localStorage.setItem(USER_STORAGE, currentUser);
+            });
+        }
+
+        function setupTabs() {
+            const tasksBtn = document.getElementById('tasksTabBtn');
+            const historyBtn = document.getElementById('historyTabBtn');
+            tasksBtn.addEventListener('click', () => {
+                activePanel = 'tasks';
+                tasksBtn.classList.add('active');
+                historyBtn.classList.remove('active');
+                renderCurrentPanel();
+            });
+            historyBtn.addEventListener('click', () => {
+                activePanel = 'history';
+                historyBtn.classList.add('active');
+                tasksBtn.classList.remove('active');
+                renderCurrentPanel();
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function init() {
+            loadTasks();
+            loadHistory();
+            initUser();
+            setupTabs();
+            renderCurrentPanel();
+
+            document.getElementById('manageTasksBtn').addEventListener('click', () => openModal('add'));
+            document.getElementById('saveTaskBtn').addEventListener('click', saveTaskFromModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+            document.getElementById('deleteTaskBtn').addEventListener('click', deleteCurrentTask);
+            window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
